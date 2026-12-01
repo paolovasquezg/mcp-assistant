@@ -9,7 +9,7 @@ Have the following requirements:
 - Docker installed, open and running
 - Google Calendar API enabled
 - Google Service Account created
-- Google account App Password enable
+- Google account App Password enabled
 
 ## Files
 
