@@ -10,8 +10,6 @@ Have the following requirements:
 - Google Calendar API enabled
 - Google Service Account created
 
-Have docker installed, open and running
-
 ## Files
 
 Have the following files in the root:
