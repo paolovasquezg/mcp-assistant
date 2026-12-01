@@ -1,0 +1,13 @@
+from google.oauth2 import service_account
+from googleapiclient.discovery import build
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+CALENDAR_SCOPES = ["https://www.googleapis.com/auth/calendar"]
+
+GOOGLE_EMAIL = os.getenv("GOOGLE_EMAIL", "default@gmail.com")
+
+CALENDAR_CREDENTIALS = service_account.Credentials.from_service_account_file("google-account.json", scopes=CALENDAR_SCOPES)
+CALENDAR_SERVICE = build("calendar", "v3", credentials=CALENDAR_CREDENTIALS)
