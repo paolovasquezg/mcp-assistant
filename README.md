@@ -22,6 +22,7 @@ Have the following files in the root:
     CLIENT_SECRET=<client secret>
     GIT_USER=<GitHub username>
     MCP_KEY=<key>
+    GMAIL_PASS=<pass>
     ```
 
 ## Google Calendar
@@ -30,6 +31,13 @@ Share your calendar with the service account's `client_email`:
 
 - From `google-account.json` 
 - With **Make changes to events** permission
+
+
+## Google Gmail
+
+Create an [App Password](https://myaccount.google.com/apppasswords):
+
+- Requires **2-Step Verification** enabled on the Google account
 
 ## Execute
 
