@@ -12,6 +12,7 @@ class CreateEvent(BaseModel):
 
 class DeleteEvent(BaseModel):
     event_id: Optional[str] = None
+    summary: str
     start_date: date = Field(description="YYYY-MM-DD")
     start_time: time = Field(description="HH:MM, 24-hour")
     end_date: date = Field(description="YYYY-MM-DD")

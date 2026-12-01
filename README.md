@@ -18,6 +18,10 @@ Have the following files in the root:
 - `.env`:
     ```
     GOOGLE_EMAIL=<email>
+    CLIENT_ID=<client id>
+    CLIENT_SECRET=<client secret>
+    GIT_USER=<GitHub username>
+    MCP_KEY=<key>
     ```
 
 ## Google Calendar
@@ -39,8 +43,23 @@ docker run -p 8000:8000 --name mcp-assistant mcp-assistant
 Connect it to an agent, for example claude code via:
 
 ```bash
-claude mcp add --transport http mcp-assistant http://localhost:8000/mcp
+claude mcp add --transport http mcp-assistant http://localhost:8000/mcp --header "mcp-key: <key>"
 ```
+
+Then run `/mcp` in claude code and authenticate with GitHub
+
+### Remove server
+
+```bash
+claude mcp remove mcp-assistant
+```
+
+## GitHub OAuth
+
+Create a [GitHub OAuth App](https://github.com/settings/developers) with:
+
+- Homepage URL: `http://localhost:8000`
+- Authorization callback URL: `http://localhost:8000/auth/callback`
 
 ## Assistance
 
