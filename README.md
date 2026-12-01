@@ -74,3 +74,5 @@ Create a [GitHub OAuth App](https://github.com/settings/developers) with:
 The assistant supports:
 
 - **Google Calendar event management** ([`app/events`](app/events))
+
+- **Google Gmail search and read** ([`app/mail`](app/mail))
