@@ -1,0 +1,53 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: mcp-assistant
+  CONTAINER: mcp-assistant
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Write secret files
+        env:
+          ENV: ${{ secrets.ENV }}
+          GOOGLE_ACCOUNT: ${{ secrets.GOOGLE_ACCOUNT }}
+        run: |
+          umask 077
+          printf '%s\n' "$ENV" > .env
+          printf '%s' "$GOOGLE_ACCOUNT" > google-account.json
+
+      - name: Build image
+        run: docker build -t "$IMAGE" .
+
+      - name: Remove previous container
+        run: docker rm -f "$CONTAINER" || true
+
+      - name: Run container
+        run: |
+          docker run -d \
+            --name "$CONTAINER" \
+            --restart unless-stopped \
+            -p 8000:8000 \
+            "$IMAGE"
+
+      - name: Clean up
+        if: always()
+        run: |
+          rm -f .env google-account.json
+          docker image prune -f
